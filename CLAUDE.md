@@ -92,9 +92,13 @@ Schema: `{ "filieres": { "<MP|PC|PT|BG>": { "<1ère année|2ème année|1ère et
 
 ## 7. Rank data
 
-- `rang_min`, `rang_max` (2024), `capacite`, `r2025: [min,max] | null`. One number → `[X, X]`; range → `[min, max]`; missing → `null`; never `[X, null]`.
+- `rang_min`, `rang_max` (2024), `capacite`, `r2025: [min,max] | null`. One number (only the last admitted rank) → `[null, X]` (2024: `rang_min: null`, `rang_max: X`); range → `[min, max]`; missing → `null`; never `[X, null]`.
 - Updates from pasted data: script with dry-run diff, touch only the targeted fields, keep existing data where my source shows "—".
-- I asked: "Proche de mon rang" sorts **purely by rank difference** (not grouped by Sûr / Probable / Limite).
+- **Reference = the simulator as it is live now** (`src/lib/simulateur-logic.js`). Don't change it without my request.
+  - Écart = dernier rang admis − ton rang. **Sûr** if écart ≥ 200 (`MARGIN_SUR`), **Probable** if 0 to 199, **Hors de portée** if negative.
+  - "Proche de mon rang": accessible rows first (écart ≥ 0, smallest écart first), then Hors de portée (closest negative first: -10 before -15), then rows without a rank.
+  - Sorts: Proche de mon rang · Places · Nom (no "Sélectivité"). Default filter "Accessibles" (Sûr + Probable).
+  - Rank calculator: optional "+15 points bonus" checkbox, unchecked by default (`src/lib/rank.js`).
 - Concours coefficients (`coefficients.json`, Guide du candidat 2021/2026): MP 44, PC 44, T 46, BG 44 (Info 4, Français 3, Anglais 3). Don't change without an authoritative source.
 
 ## 8. SEO
@@ -103,7 +107,6 @@ Per-page meta, canonical, OG, Twitter, JSON-LD (index; FAQPage on Apprendre). si
 
 ## 9. Open items
 
-- ⚠️ **PR #20 (Cursor) changed the rank sort and the Sûr/Probable/Hors de portée tiers** (+15 bonus, gap rules) and resynced data from thetunisianengineers.com. This contradicts the sort I asked for. Review it with me.
 - ⚠️ Coefficient conflict: my pasted table says 43/43/43 (no BG); the site uses 44/44/46. Which source is right?
 - **Last batch never added** (MP2 Physique/Maths/Info, PC2/PT2/BG2 Info, PT2 Physique/Maths): re-send as a file.
 - Google Form "lien OU fichier" branching: I must do it (or a Supabase form later).
