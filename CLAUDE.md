@@ -108,7 +108,6 @@ Per-page meta, canonical, OG, Twitter, JSON-LD (index; FAQPage on Apprendre). si
 ## 9. Open items
 
 - ⚠️ Coefficient conflict: my pasted table says 43/43/43 (no BG); the site uses 44/44/46. Which source is right?
-- **Last batch never added** (MP2 Physique/Maths/Info, PC2/PT2/BG2 Info, PT2 Physique/Maths): re-send as a file.
 - Google Form "lien OU fichier" branching: I must do it (or a Supabase form later).
 - Resource form: optional "nom/email pour être crédité" + matière/type fields (n°3); "Quelle matière te manque ?" after "oui" (n°5); Contributeurs page (n°6).
 - Rakezly "Envoyer dans Rakezly" link (rakezly.vercel.app): "we'll make this feature after".
