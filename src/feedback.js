@@ -297,7 +297,8 @@ function construireBouton() {
 function construireSondage() {
   const footer = document.querySelector('.site-footer');
   if (!footer) return;
-  if (sansSondage(location.pathname)) return;
+  // La page 404 s'affiche à n'importe quelle adresse : elle se déclare elle-même.
+  if (sansSondage(location.pathname) || document.body.hasAttribute('data-sans-sondage')) return;
   const cle = clePage(location.pathname);
   if (lire(cle)) return; // déjà répondu sur cette page
 

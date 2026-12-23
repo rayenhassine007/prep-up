@@ -1,4 +1,5 @@
 {
+  "trailingSlash": false,
   "rewrites": [
     { "source": "/calculateur", "destination": "/calculateur.html" },
     { "source": "/ressources", "destination": "/ressources.html" },

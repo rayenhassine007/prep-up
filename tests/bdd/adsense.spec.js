@@ -173,3 +173,14 @@ test.describe('Feature: Indexing files', () => {
     }
   });
 });
+
+test.describe('Feature: Page 404', () => {
+  test('Scenario: It links back to the tools, without the micro-survey', async ({ page }) => {
+    await page.goto('/404.html');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Page introuvable');
+    await expect(page.getByRole('link', { name: 'Voir les outils' })).toHaveAttribute('href', '/#outils');
+    await expect(page.locator('head meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+    await expect(page.locator('.fb-fab')).toBeVisible();
+    await expect(page.getByText('Cette page t’a servi ?')).toHaveCount(0);
+  });
+});

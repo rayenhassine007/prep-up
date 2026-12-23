@@ -56,6 +56,7 @@ export default defineConfig({
         apprendre: resolve(__dirname, 'apprendre-a-apprendre.html'),
         confidentialite: resolve(__dirname, 'confidentialite.html'),
         mentions: resolve(__dirname, 'mentions-legales.html'),
+        introuvable: resolve(__dirname, '404.html'),
       },
     },
   },
